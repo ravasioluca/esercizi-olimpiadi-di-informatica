@@ -1,0 +1,51 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+const int oo = numeric_limits<int>::max();
+
+int Analizza(int N, int M, int W, int L, int arco_da[], int arco_a[], int capacita[], int R, int C) {
+  vector<vector<pair<int, int>>> graph(N);
+  int minimo = oo;
+  W--; L--;
+  for(int i=0; i<M; i++){
+    graph[arco_da[i]-1].push_back({arco_a[i]-1, capacita[i]});;
+    graph[arco_a[i]-1].push_back({arco_da[i]-1, capacita[i]});;
+  }
+
+  if(false){
+    // caso griglia
+    return R;
+  }else{
+    int distanza = 1;
+    vector<bool> esplorati(N);
+    queue<pair<int, int>> frontiera;
+    frontiera.push({W, oo});
+
+    pair<int, int> curr;
+    int size, i;
+    bool to_break = false;
+    while(true){
+      size = frontiera.size();
+      for(i=0; i<size; i++){
+        curr = frontiera.front();
+        frontiera.pop();
+
+        for(auto n: graph[curr.first]){
+          // cerr << curr.first << " -> " << n.first << endl;
+          if(not esplorati[n.first]){
+            frontiera.push({n.first, min(curr.second, n.second)});
+            if(n.first == L){
+              to_break = true;
+              minimo = min({minimo, n.second, curr.second});
+            }else{
+              esplorati[n.first] = true;
+            }
+          }
+        }
+      }
+      if(to_break) break;
+      distanza++;
+    }
+  }
+  return minimo;
+}

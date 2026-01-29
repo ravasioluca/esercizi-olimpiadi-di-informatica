@@ -1,0 +1,1 @@
+Case #1: 50 Case #2: 336 Case #3: 349 Case #4: 563 Case #5: 152 Case #6: 424 Case #7: 198 Case #8: 167 Case #9: 624 Case #10: 822

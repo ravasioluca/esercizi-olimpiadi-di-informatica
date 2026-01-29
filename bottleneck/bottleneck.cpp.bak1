@@ -1,0 +1,45 @@
+#include<bits/stdc++.h>
+#define ll long long
+using namespace std;
+
+int Analizza(int N, int M, int W, int L, int arco_da[], int arco_a[], int capacita[], int R, int C) {
+  vector<vector<pair<ll, ll>>> graph(N);
+  for(ll i=0; i<M; i++){
+    graph[arco_da[i]].push_back({arco_a[i], capacita[i]});;
+    graph[arco_a[i]].push_back({arco_da[i], capacita[i]});;
+  }
+
+  if(R != -1){
+    // caso griglia
+    return 42;
+  }else{
+    ll distanza = 1;
+    vector<bool> esplorati(N);
+    queue<int> frontiera;
+    frontiera.push(W);
+
+    ll curr, size, i;
+    bool to_break = false;
+    while(true){
+      size = frontiera.size();
+      for(i=0; i<size; i++){
+        curr = frontiera.front();
+        frontiera.pop();
+
+        for(auto n: graph[curr]){
+          if(not esplorati[n.first]){
+            frontiera.push(n.first);
+            esplorati[n.first] = true;
+            if(n.first == L){
+              to_break = true;
+              break;
+            }
+          }
+        }
+      }
+      if(to_break) break;
+      distanza++;
+    }
+  }
+  return 42;
+}

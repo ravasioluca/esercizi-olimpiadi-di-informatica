@@ -1,0 +1,58 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+#define f first
+#define s second
+
+#define ll long long
+#define llu long long unsigned
+#define oo numeric_limits<int>::max()
+
+#define pb push_back
+#define rb pop_back
+
+#define d(x) cerr << __LINE__ << ": " << #x << " = " << x << endl
+
+typedef pair<ll,ll> ii;
+typedef vector<ll> vi;
+typedef vector<vi> mi;
+
+mi AL;
+vector<bool> V;
+
+int DFS(int node, bool Fabio, set<int>& sweetness, vector<int> const &dolcezza, vector<int> const &C){
+  sweetness.insert(dolcezza[node]);
+  int val;
+  V[node] = true;
+  if(AL[node].size() == 1){
+    auto it = sweetness.begin();
+    advance(it, C[node]);
+    val = *it;
+  }
+  else{
+    val = Fabio ? 0 : oo;
+    for(int near: AL[node]){
+      if(V[near]) continue;
+      if(Fabio) val = max(val, DFS(near, !Fabio, sweetness, dolcezza, C));
+      else val = min(val, DFS(near, !Fabio, sweetness, dolcezza, C));
+    }
+  }
+  sweetness.erase(dolcezza[node]);
+  V[node] = false;
+  return val;
+}
+
+int visita(int N, vector<int> &A, vector<int> &B, vector<int> const &dolcezza, vector<int> &C){
+  AL = mi(N);
+  V = vector<bool>(N);
+  for(int i=0; i<(N-1); i++){
+    AL[A[i]].pb(B[i]);
+    AL[B[i]].pb(A[i]);
+  }
+
+  set<int> sweetness;
+
+  return DFS(0, true, sweetness, dolcezza, C);
+}
+
+

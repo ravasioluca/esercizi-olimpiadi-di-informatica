@@ -1,0 +1,16 @@
+Case #1: 1
+Case #2: 51
+Case #3: 70
+Case #4: 284
+Case #5: 345
+Case #6: 575
+Case #7: 2473
+Case #8: 2204
+Case #9: 3781
+Case #10: 3724
+Case #11: 7691
+Case #12: 8339
+Case #13: 6322
+Case #14: 7348
+Case #15: 7951
+Case #16: 8756

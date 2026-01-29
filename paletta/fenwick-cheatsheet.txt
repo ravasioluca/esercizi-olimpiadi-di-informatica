@@ -1,0 +1,9 @@
+// 0 based
+
+Iterate trough parents: j | (j+1) # Sets the last unset bit, starts from i
+Get range of a i: i & (i+1) # Unsets all the trailing set bits
+
+// 1 based
+
+Iterate trough parents: j + (j & -j) # Sets the first unset bit
+Get range of a i: i - (i & -i) # Unsets the first set bit
